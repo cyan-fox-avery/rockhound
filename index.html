@@ -7,7 +7,7 @@
   <title>Rockhound — Beta 1.5.8</title>
   <link rel="icon" type="image/png" href="images/sprites/mini/amethyst.png" />
   <link rel="apple-touch-icon" href="images/sprites/mini/amethyst.png" />
-  <link rel="stylesheet" href="style.css?v=1.5.8c" />
+  <link rel="stylesheet" href="style.css?v=1.5.8d" />
 </head>
 <body>
   <div class="app-shell">
@@ -46,15 +46,11 @@
           <div class="depth-picker">
             <span class="status-label">Choose depth</span>
             <div id="depthSelector" class="depth-selector"></div>
-            <div id="depthFieldNote" class="depth-field-note"></div>
           </div>
 
 
 
 
-          <div class="mine-feedback">
-            <div class="face-find-strip"><span class="status-label">Found this face</span><div id="faceFinds" class="face-find-list"><span class="face-find-empty">Nothing yet</span></div></div>
-          </div>
 
 
 
@@ -65,6 +61,8 @@
 
 
           <div id="mineMessage" class="message-card mine-message-inline"><span class="message-icon">⛏️</span><div><strong>Rock go crunch.</strong><p>Faint geological tells can suggest where to begin. Repeated scans can reveal the vaguest hint of something hidden.</p></div></div>
+
+
 
 
 
@@ -87,6 +85,12 @@
 
 
 
+
+          <div class="mine-feedback">
+            <div class="face-find-strip"><span class="status-label">Found this face</span><div id="faceFinds" class="face-find-list"><span class="face-find-empty">Nothing yet</span></div></div>
+          </div>
+
+          <div id="depthFieldNote" class="depth-field-note"></div>
 
           <div class="run-footer mine-actions">
             <span class="status-note">Scanner and detector reset on every fresh face.</span>
@@ -247,6 +251,6 @@
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=1.5.8c"></script>
+  <script src="script.js?v=1.5.8d"></script>
 </body>
 </html>

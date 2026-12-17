@@ -2381,6 +2381,25 @@ body.museum-uv-active .panel[data-panel="museum"] .completion-plaque{
 .tutorial-buttons{display:flex;gap:8px}
 #replayTutorialButton{width:100%;margin-top:10px}
 
+/* Compact phone layout: put the rock face near the top of the screen */
+.mine-feedback{margin-top:10px}
+.mine-card>.depth-field-note{margin-top:10px}
+@media(max-width:560px){
+  .panel[data-panel="mine"] .status-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 9px}
+  .panel[data-panel="mine"] .status-card{min-height:0;padding:8px 8px 9px;border-radius:12px}
+  .panel[data-panel="mine"] .status-card .status-label{font-size:.54rem;letter-spacing:.06em}
+  .panel[data-panel="mine"] .status-card strong{font-size:.78rem;line-height:1.2}
+  #mineBalance{white-space:nowrap;font-size:.72rem}
+  .panel[data-panel="mine"] .status-card .status-note{display:none}
+  .panel[data-panel="mine"] .status-card .meter{height:5px;margin-top:5px}
+  .mine-heading{margin-bottom:6px}
+  .mine-heading h2{font-size:1.15rem}
+  .depth-picker{padding:0;border:0;background:none;margin-bottom:8px}
+  .depth-picker>.status-label{display:none}
+  .depth-selector{display:flex!important;grid-template-columns:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding-bottom:2px;scroll-snap-type:x proximity}
+  .depth-selector .depth-chip{flex:0 0 auto;width:auto;white-space:nowrap;scroll-snap-align:start}
+}
+
 /* Museum: foldable wings and one-line undiscovered entries */
 .wing-toggle{width:100%;border:0;padding:0;color:var(--text);background:transparent;text-align:left;cursor:pointer;font:inherit}
 .wing-toggle:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:8px}
