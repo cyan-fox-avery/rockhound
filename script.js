@@ -864,10 +864,10 @@ const DURABILITY_LEVELS = [
     museumLighting:$('museumLighting'), normalLightButton:$('normalLightButton'), uvLightButton:$('uvLightButton'),
     achievementGrid:$('achievementGrid'), achievementCount:$('achievementCount'), achievementMeter:$('achievementMeter'),
     shopBalance:$('shopBalance'), upgradeList:$('upgradeList'), prospectingShop:$('prospectingShop'), resetButton:$('resetButton'), toast:$('toast'),
-    mobileMineHud:$('mobileMineHud'), mobileDurability:$('mobileDurability'), mobileScans:$('mobileScans'),
+    pickScans:$('pickScans'),
     gameTitle:$('gameTitle'), gameTagline:$('gameTagline'), completionModal:$('completionModal'), completionBody:$('completionBody'), keepMiningButton:$('keepMiningButton'),
     specimenInspectModal:$('specimenInspectModal'), specimenInspectImage:$('specimenInspectImage'), specimenInspectTitle:$('specimenInspectTitle'), specimenInspectDetail:$('specimenInspectDetail'), specimenInspectMeta:$('specimenInspectMeta'), specimenInspectClose:$('specimenInspectClose'),
-    tutorialOverlay:$('tutorialOverlay'), tutorialHighlight:$('tutorialHighlight'), tutorialTitle:$('tutorialTitle'), tutorialBody:$('tutorialBody'), tutorialStepLabel:$('tutorialStepLabel'), tutorialNext:$('tutorialNext'), tutorialSkip:$('tutorialSkip'), replayTutorialButton:$('replayTutorialButton'),
+    tutorialOverlay:$('tutorialOverlay'), tutorialCard:document.querySelector('.tutorial-card'), tutorialHighlight:$('tutorialHighlight'), tutorialTitle:$('tutorialTitle'), tutorialBody:$('tutorialBody'), tutorialStepLabel:$('tutorialStepLabel'), tutorialNext:$('tutorialNext'), tutorialSkip:$('tutorialSkip'), replayTutorialButton:$('replayTutorialButton'),
   };
 
 
@@ -2352,11 +2352,9 @@ if(scans>=1)b.classList.add('scan-area');
 
 
   function renderMobileHud(){
-    if(!els.mobileMineHud)return;
-    els.mobileMineHud.classList.toggle('hidden',activePanel!=='mine');
-    const max=currentPickSwings();
-    els.mobileDurability.textContent=state.postgame?.completed?'⛏️ ∞ · gilded steel':`⛏️ ${state.face.durability} / ${max}`;
-    els.mobileScans.textContent=state.upgrades.surveying>0?`⌁ ${state.face.scanUsesRemaining} / ${currentMaxScans()}`:'⌁ locked';
+    // Scanner charges sit beside the pick bar under the board.
+    if(!els.pickScans)return;
+    els.pickScans.textContent=state.upgrades.surveying>0?`⌁ ${state.face.scanUsesRemaining} / ${currentMaxScans()} scans`:'';
   }
 
 
@@ -2680,17 +2678,34 @@ state.credits+=value;
   function positionTutorialHighlight(){
     const step = TUTORIAL_STEPS[tutorialStep];
     const target = step && step.selector ? document.querySelector(step.selector) : null;
+    els.tutorialOverlay.classList.toggle('has-spotlight', !!target);
     if(!target){ els.tutorialHighlight.classList.add('hidden'); return; }
-    // Scroll instantly, then measure: measuring mid-smooth-scroll lands the
-    // spotlight in the wrong place.
-    target.scrollIntoView({block:'nearest'});
+    // Targets in the fixed bottom nav keep the card at the bottom. Anything
+    // on the page gets the card at the top, and the page scrolls so the target
+    // starts just below the card instead of hiding underneath it.
+    const card = els.tutorialCard;
+    const inNav = !!target.closest('.bottom-nav');
+    card?.classList.toggle('at-top', !inNav);
+    if(!inNav && card){
+      const desiredTop = card.getBoundingClientRect().bottom + 14;
+      // Scroll instantly, then measure: measuring mid-smooth-scroll lands the
+      // spotlight in the wrong place.
+      window.scrollBy({top: target.getBoundingClientRect().top - desiredTop, behavior:'instant'});
+    }else{
+      target.scrollIntoView({block:'nearest', behavior:'instant'});
+    }
     const r = target.getBoundingClientRect();
     const pad = 6;
+    // Keep the spotlight from running underneath the bottom nav.
+    const navTop = inNav ? window.innerHeight : (els.bottomNav?.getBoundingClientRect().top ?? window.innerHeight);
+    const top = Math.max(4, r.top - pad);
+    const bottom = Math.min(navTop - 4, r.bottom + pad);
     const h = els.tutorialHighlight;
-    h.style.top = Math.max(4, r.top - pad) + 'px';
-    h.style.left = Math.max(4, r.left - pad) + 'px';
-    h.style.width = (r.width + pad * 2) + 'px';
-    h.style.height = (r.height + pad * 2) + 'px';
+    h.style.top = top + 'px';
+    const left = Math.max(4, r.left - pad);
+    h.style.left = left + 'px';
+    h.style.width = Math.max(0, Math.min(window.innerWidth - 4, r.right + pad) - left) + 'px';
+    h.style.height = Math.max(0, bottom - top) + 'px';
     h.classList.remove('hidden');
   }
 

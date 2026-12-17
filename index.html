@@ -7,7 +7,7 @@
   <title>Rockhound — Beta 1.5.8</title>
   <link rel="icon" type="image/png" href="images/sprites/mini/amethyst.png" />
   <link rel="apple-touch-icon" href="images/sprites/mini/amethyst.png" />
-  <link rel="stylesheet" href="style.css?v=1.5.8d" />
+  <link rel="stylesheet" href="style.css?v=1.5.8e" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,7 +26,6 @@
       <section class="panel active" data-panel="mine">
         <div class="status-grid">
           <div class="status-card"><span class="status-label">Depth</span><strong id="depthName">Upper Seam</strong><span id="depthNumber" class="status-note">Depth 1</span></div>
-          <div class="status-card"><span class="status-label">Pick durability</span><strong><span id="durability">0</span>/<span id="maxDurability">0</span></strong><div class="meter"><span id="durabilityMeter"></span></div></div>
           <div class="status-card"><span class="status-label">Scanner</span><strong id="surveyLevel">None</strong><span id="scanUseSummary" class="status-note">locked</span></div>
           <div class="status-card"><span class="status-label">Balance</span><strong id="mineBalance">0¢</strong></div>
         </div>
@@ -56,6 +55,10 @@
 
 
           <div id="mineBoard" class="mine-board" aria-label="10 by 10 mine grid"></div>
+          <div class="pick-bar" aria-live="polite">
+            <div class="pick-bar-text"><span class="status-label">Pick durability</span><strong><span id="durability">0</span> / <span id="maxDurability">0</span></strong><span id="pickScans" class="pick-bar-scans"></span></div>
+            <div class="meter pick-meter"><span id="durabilityMeter"></span></div>
+          </div>
 
 
 
@@ -193,10 +196,6 @@
 
 
 
-    <div id="mobileMineHud" class="mobile-mine-hud" aria-live="polite">
-      <span id="mobileDurability">⛏️ 0 / 0</span>
-      <span id="mobileScans">⌁ locked</span>
-    </div>
 
 
 
@@ -251,6 +250,6 @@
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=1.5.8d"></script>
+  <script src="script.js?v=1.5.8e"></script>
 </body>
 </html>
