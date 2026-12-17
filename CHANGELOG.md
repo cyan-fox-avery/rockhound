@@ -8,6 +8,9 @@ Newest first. Every release keeps the `rockhound-lab-1.3` save key, so progress 
 - Museum wings fold open and closed (remembered between visits), and undiscovered entries take up a single line, so an early-game museum is about a third as long on a phone.
 - Reset save now sits in its own Danger zone, well away from Replay intro.
 - Adds a favicon and home-screen icon.
+- On phones, the rock face fits on the first screen: status cards sit in one row, depths scroll sideways, and the field note and finds list sit below the board.
+- Pick durability is now a full-width bar right under the rock face, with scanner charges beside it, replacing the floating bar that covered the bottom row of tiles.
+- The intro tutorial keeps what it points at bright and in view: its card moves to the top for things on the page, and the spotlight no longer runs off the screen or under the menu.
 - If the browser refuses to save (private browsing or full storage), the game keeps working and says so once instead of erroring on every action.
 
 ## Beta 1.5.8 changes
