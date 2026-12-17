@@ -816,7 +816,7 @@ const DURABILITY_LEVELS = [
     unlockedDepth:1,
     currentDepth:1,
     upgrades:{durability:0,surveying:0,workshop:0,scannerUses:0,metalDetector:false,uvLamp:false,geothermalGear:false,scannerHeatShield:false,detectorHeatShield:false},
-    settings:{autoProcessByMaterial:{},museumUv:false},
+    settings:{autoProcessByMaterial:{},museumUv:false,museumClosedWings:{}},
     inventory:emptyInventory(),
     collection:emptyCollection(),
     stats:emptyStats(),
@@ -842,6 +842,7 @@ const DURABILITY_LEVELS = [
   let state = loadState();
   let openWorkbenchKey = null;
   let toastTimer = null;
+  let saveWarningShown = false;
   let scanMode = false;
   let activePanel = 'mine';
   let heatWarningVisible = false;
@@ -1123,7 +1124,19 @@ const discovered=!!priorDiscovery?.discovered || hasHistoricalEvidence;
 
 
 
-  function saveState(){ localStorage.setItem(SAVE_KEY,JSON.stringify(state)); }
+  function saveState(){
+    try{
+      localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    }catch(err){
+      // Private browsing or full storage can refuse the save. Keep playing
+      // instead of breaking every action, and say so once.
+      if(!saveWarningShown){
+        saveWarningShown = true;
+        console.warn('Rockhound could not save progress:',err);
+        if(els.toast)showToast('Progress can’t be saved in this browser right now.');
+      }
+    }
+  }
   function formatMoney(cents){ const v=Math.max(0,Math.round(cents||0)); return v<100?`${v}¢`:`$${(v/100).toFixed(2)}`; }
   function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
   function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -2900,10 +2913,15 @@ const uvAvailable=!!state.upgrades.uvLamp;
 
       const wing=document.createElement('section');
       const compactWing=w.id==='fossils'||w.id==='history';
-      wing.className=`museum-wing ${compactWing?'compact-wing':''}`;
-      wing.innerHTML=`<div class="wing-heading"><h3>${w.name}</h3><span>${wf} / ${wt} filled</span></div>`;
+      const wingOpen=!state.settings.museumClosedWings?.[w.id];
+      wing.className=`museum-wing ${compactWing?'compact-wing':''} ${wingOpen?'':'wing-closed'}`;
+      const hostId=`museumWing-${w.id}`;
+      wing.innerHTML=`<button type="button" class="wing-heading wing-toggle" aria-expanded="${wingOpen}" aria-controls="${hostId}"><h3>${w.name}</h3><span>${wf} / ${wt} filled <span class="wing-chevron" aria-hidden="true">⌄</span></span></button>`;
+      wing.querySelector('.wing-toggle').addEventListener('click',()=>toggleMuseumWing(w.id));
       const groupHost=document.createElement('div');
+      groupHost.id=hostId;
       groupHost.className=compactWing?'museum-groups-grid':'';
+      groupHost.hidden=!wingOpen;
       wing.appendChild(groupHost);
 
 
@@ -2916,6 +2934,16 @@ const uvAvailable=!!state.upgrades.uvLamp;
         const hiddenName=m.family==='fossil'?'Undiscovered fossil':m.family==='artifact'?'Undiscovered artifact':'???';
         group.className=`museum-group ${mastered?(silverMastered?'silver-mastered':'mastered'):''} ${obscured?'undiscovered':''}`;
         group.innerHTML=`<div class="museum-group-title"><strong>${obscured?hiddenName:m.name}</strong><span>${compactDiscovery?`${gf} / ${m.stages.length}`:obscured?'Unidentified':`${gf} / ${m.stages.length}`}</span></div>`;
+
+        // Undiscovered entries stay mysterious but take up a single line, so an
+        // early-game museum isn't thousands of pixels of empty frames.
+        if(obscured){
+          group.classList.add('unknown-compact');
+          const hint=museumSearchHint(k);
+          if(hint)group.insertAdjacentHTML('beforeend',`<p class="unknown-compact-hint">${hint}</p>`);
+          groupHost.appendChild(group);
+          return;
+        }
 
 
 
@@ -2985,6 +3013,15 @@ const uvAvailable=!!state.upgrades.uvLamp;
 
 
 
+
+
+
+
+  function toggleMuseumWing(id){
+    if(!state.settings.museumClosedWings)state.settings.museumClosedWings={};
+    state.settings.museumClosedWings[id]=!state.settings.museumClosedWings[id];
+    saveState();renderMuseum();
+  }
 
 
 
@@ -3141,7 +3178,7 @@ const up=DEPTH_UPGRADES[nextDepth];
     const cur=SURVEY_LEVELS[state.upgrades.surveying],max=cur.cost===null;
     const mechanics='The scanner targets a 3×3 area. Surveyed tiles stay marked for the face, and scanning the same area twice can reveal a faint generic density shadow over occupied tiles.';
     if(max)return upgradeCard({icon:'⌁',eyebrow:'Scanner analysis',title:cur.name,description:`${mechanics} ${cur.description}`,current:`Current: ${cur.name}`,maxText:'MAX'});
-    return upgradeCard({icon:'⌁',eyebrow:'Scanner analysis',title:`Unlock ${cur.next}`,description:`${mechanics} ${cur.description}`,current:`Current: ${cur.name}`,cost:cur.cost,label:'Upgrade scanner',disabled:state.credits<cur.cost,onClick:buySurvey});
+    return upgradeCard({icon:'⌁',eyebrow:'Scanner analysis',title:`Unlock ${cur.next}`,description:`${mechanics} ${SURVEY_LEVELS[state.upgrades.surveying+1].description}`,current:`Current: ${cur.name}`,cost:cur.cost,label:'Upgrade scanner',disabled:state.credits<cur.cost,onClick:buySurvey});
   }
 
 
@@ -3201,7 +3238,7 @@ const up=DEPTH_UPGRADES[nextDepth];
   function workshopCard(){
     const i=state.upgrades.workshop,cur=WORKSHOP_LEVELS[i],max=cur.cost===null;
     if(max)return upgradeCard({icon:'🛠️',eyebrow:'Workshop equipment',title:cur.name,description:cur.description,current:`Current: ${cur.name}`,maxText:'MAX'});
-    return upgradeCard({icon:'🛠️',eyebrow:'Workshop equipment',title:`Unlock ${cur.next}`,description:cur.description,current:`Current: ${cur.name}`,cost:cur.cost,label:'Upgrade workshop',disabled:state.credits<cur.cost,onClick:buyWorkshop});
+    return upgradeCard({icon:'🛠️',eyebrow:'Workshop equipment',title:`Unlock ${cur.next}`,description:WORKSHOP_LEVELS[i+1].description,current:`Current: ${cur.name}`,cost:cur.cost,label:'Upgrade workshop',disabled:state.credits<cur.cost,onClick:buyWorkshop});
   }
 
 

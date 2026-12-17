@@ -2399,3 +2399,18 @@ body.museum-uv-active .panel[data-panel="museum"] .completion-plaque{
   .depth-selector{display:flex!important;grid-template-columns:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding-bottom:2px;scroll-snap-type:x proximity}
   .depth-selector .depth-chip{flex:0 0 auto;width:auto;white-space:nowrap;scroll-snap-align:start}
 }
+
+/* Museum: foldable wings and one-line undiscovered entries */
+.wing-toggle{width:100%;border:0;padding:0;color:var(--text);background:transparent;text-align:left;cursor:pointer;font:inherit}
+.wing-toggle:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:8px}
+.wing-chevron{display:inline-block;margin-left:6px;transition:transform .16s ease}
+.museum-wing.wing-closed .wing-heading{margin-bottom:0}
+.museum-wing.wing-closed .wing-chevron{transform:rotate(-90deg)}
+.museum-group.unknown-compact .museum-group-title{margin-bottom:0}
+.unknown-compact-hint{margin:4px 0 0;font-size:.62rem}
+
+/* Shop: keep the reset button well away from everyday buttons */
+.replay-intro-button{width:100%;margin-top:18px}
+.danger-zone{margin-top:42px;padding:13px;border:1px dashed rgba(197,110,110,.4);border-radius:15px}
+.danger-zone p{margin:4px 0 0;color:var(--muted);font-size:.74rem;line-height:1.4}
+.danger-zone .danger-button{margin-top:11px}
