@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#111416" />
   <title>Rockhound — Beta 1.5.8</title>
-  <link rel="stylesheet" href="style.css?v=1.5.8a" />
+  <link rel="icon" type="image/png" href="images/sprites/mini/amethyst.png" />
+  <link rel="apple-touch-icon" href="images/sprites/mini/amethyst.png" />
+  <link rel="stylesheet" href="style.css?v=1.5.8c" />
 </head>
 <body>
   <div class="app-shell">
@@ -175,8 +177,12 @@
         <div class="shop-balance"><span class="status-label">Current balance</span><strong id="shopBalance">0¢</strong></div>
         <section id="prospectingShop" class="prospecting-shop hidden"></section>
         <div id="upgradeList" class="upgrade-list"></div>
-        <button id="resetButton" class="danger-button" type="button">Reset Beta 1.5.8 save</button>
-        <button id="replayTutorialButton" class="secondary-button" type="button">Replay intro</button>
+        <button id="replayTutorialButton" class="secondary-button replay-intro-button" type="button">Replay intro</button>
+        <div class="danger-zone">
+          <span class="status-label">Danger zone</span>
+          <p>This erases your whole museum, every upgrade, and all achievements. There is no undo.</p>
+          <button id="resetButton" class="danger-button" type="button">Reset Beta 1.5.8 save</button>
+        </div>
       </section>
     </main>
 
@@ -241,6 +247,6 @@
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=1.5.8b"></script>
+  <script src="script.js?v=1.5.8c"></script>
 </body>
 </html>
