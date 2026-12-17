@@ -2122,6 +2122,12 @@ const discovered=!!priorDiscovery?.discovered || hasHistoricalEvidence;
       b.textContent=d<=state.unlockedDepth?`Depth ${d} · ${DEPTHS[d].name}`:`Depth ${d} · Locked`;
       b.addEventListener('click',()=>setDepth(d));els.depthSelector.appendChild(b);
     });
+    // On phones the depths sit in one sideways-scrolling row; keep the
+    // current depth in view.
+    const active=els.depthSelector.querySelector('.depth-chip.active');
+    if(active&&els.depthSelector.scrollWidth>els.depthSelector.clientWidth){
+      els.depthSelector.scrollLeft=Math.max(0,active.offsetLeft-els.depthSelector.offsetLeft-8);
+    }
   }
 
 
