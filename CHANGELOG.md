@@ -7,7 +7,8 @@ Newest first. Every release keeps the `rockhound-lab-1.3` save key, so progress 
 - Shop cards for the Workshop and Scanner now describe the tier you are buying instead of the one you already own.
 - Museum wings fold open and closed (remembered between visits), and undiscovered entries take up a single line, so an early-game museum is about a third as long on a phone.
 - Reset save now sits in its own Danger zone, well away from Replay intro.
-- New app icon by Avery: an amethyst cluster, used for the browser tab and the iPhone home screen, plus a web app manifest so Add to Home Screen names it Rockhound.
+- New app icon by Avery: an amethyst cluster, used for the browser tab and the iPhone home screen, plus a web app manifest so Add to Home Screen names it Rockhound. The home-screen icon opens the game in Safari, so it shares Safari's save.
+- Save backup in the Shop: Copy save code puts the whole save on the clipboard as one code, and Restore from code brings it back, in this browser or another device. Codes are checked before anything is replaced.
 - On phones, the rock face fits on the first screen: status cards sit in one row, depths scroll sideways, and the field note and finds list sit below the board.
 - Pick durability is now a full-width bar right under the rock face, with scanner charges beside it, replacing the floating bar that covered the bottom row of tiles.
 - The intro tutorial keeps what it points at bright and in view: its card moves to the top for things on the page, and the spotlight no longer runs off the screen or under the menu.

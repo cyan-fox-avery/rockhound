@@ -4,7 +4,7 @@
   "description": "rock go crunch. A finite mining and museum-collecting game.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#111416",
   "theme_color": "#111416",
   "icons": [

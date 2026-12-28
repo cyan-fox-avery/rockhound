@@ -867,7 +867,7 @@ const DURABILITY_LEVELS = [
     pickScans:$('pickScans'),
     gameTitle:$('gameTitle'), gameTagline:$('gameTagline'), completionModal:$('completionModal'), completionBody:$('completionBody'), keepMiningButton:$('keepMiningButton'),
     specimenInspectModal:$('specimenInspectModal'), specimenInspectImage:$('specimenInspectImage'), specimenInspectTitle:$('specimenInspectTitle'), specimenInspectDetail:$('specimenInspectDetail'), specimenInspectMeta:$('specimenInspectMeta'), specimenInspectClose:$('specimenInspectClose'),
-    tutorialOverlay:$('tutorialOverlay'), tutorialCard:document.querySelector('.tutorial-card'), tutorialHighlight:$('tutorialHighlight'), tutorialTitle:$('tutorialTitle'), tutorialBody:$('tutorialBody'), tutorialStepLabel:$('tutorialStepLabel'), tutorialNext:$('tutorialNext'), tutorialSkip:$('tutorialSkip'), replayTutorialButton:$('replayTutorialButton'),
+    copySaveButton:$('copySaveButton'), showRestoreButton:$('showRestoreButton'), saveCodePanel:$('saveCodePanel'), saveCodeBox:$('saveCodeBox'), saveCodeLabel:$('saveCodeLabel'), saveCodeHint:$('saveCodeHint'), restoreSaveButton:$('restoreSaveButton'), tutorialOverlay:$('tutorialOverlay'), tutorialCard:document.querySelector('.tutorial-card'), tutorialHighlight:$('tutorialHighlight'), tutorialTitle:$('tutorialTitle'), tutorialBody:$('tutorialBody'), tutorialStepLabel:$('tutorialStepLabel'), tutorialNext:$('tutorialNext'), tutorialSkip:$('tutorialSkip'), replayTutorialButton:$('replayTutorialButton'),
   };
 
 
@@ -911,6 +911,9 @@ const DURABILITY_LEVELS = [
     els.uvLightButton.addEventListener('click',()=>setMuseumLighting(true));
     els.sellAllMasteredButton.addEventListener('click',sellAllMastered);
     els.resetButton.addEventListener('click',resetGame);
+    els.copySaveButton?.addEventListener('click',copySaveCode);
+    els.showRestoreButton?.addEventListener('click',showRestorePanel);
+    els.restoreSaveButton?.addEventListener('click',restoreFromCode);
     els.tutorialNext?.addEventListener('click',nextTutorialStep);
     els.tutorialSkip?.addEventListener('click',closeTutorial);
     els.replayTutorialButton?.addEventListener('click',()=>{
@@ -3339,6 +3342,67 @@ const up=DEPTH_UPGRADES[nextDepth];
     if(cur.cost===null||state.credits<cur.cost)return;
     state.credits-=cur.cost;state.upgrades.workshop++;
     checkAchievements();saveState();renderAll();showToast(`${WORKSHOP_LEVELS[state.upgrades.workshop].name} unlocked.`);
+  }
+
+
+
+
+  // ---- Save backup -------------------------------------------------------
+  // The backup code is the saved state as JSON, base64-encoded with a short
+  // prefix so it survives being pasted through Notes, messages, or email.
+  const SAVE_CODE_PREFIX='ROCKHOUND1:';
+  function makeSaveCode(){
+    saveState();
+    const json=JSON.stringify(state);
+    return SAVE_CODE_PREFIX+btoa(unescape(encodeURIComponent(json)));
+  }
+  function readSaveCode(text){
+    let code=String(text||'').replace(/\s+/g,'');
+    if(!code.startsWith(SAVE_CODE_PREFIX))throw new Error('That doesn’t look like a Rockhound backup code.');
+    code=code.slice(SAVE_CODE_PREFIX.length);
+    let parsed;
+    try{ parsed=JSON.parse(decodeURIComponent(escape(atob(code)))); }
+    catch(err){ throw new Error('That code is incomplete or damaged. Try copying it again.'); }
+    if(!parsed||typeof parsed!=='object'||!parsed.collection||!parsed.inventory||typeof parsed.credits!=='number'){
+      throw new Error('That code doesn’t contain a Rockhound save.');
+    }
+    return parsed;
+  }
+  async function copySaveCode(){
+    const code=makeSaveCode();
+    els.saveCodePanel.classList.remove('hidden');
+    els.restoreSaveButton.classList.add('hidden');
+    els.saveCodeLabel.textContent='Your backup code';
+    els.saveCodeBox.value=code;
+    els.saveCodeBox.readOnly=true;
+    try{
+      await navigator.clipboard.writeText(code);
+      els.saveCodeHint.textContent='Copied! Paste it into Notes (or anywhere safe) to keep it.';
+      showToast('Save code copied.');
+    }catch(err){
+      // Clipboard can be refused; leave the code selected to copy by hand.
+      els.saveCodeBox.focus();els.saveCodeBox.select();
+      els.saveCodeHint.textContent='Couldn’t copy automatically. Select the code above and copy it by hand.';
+    }
+  }
+  function showRestorePanel(){
+    els.saveCodePanel.classList.remove('hidden');
+    els.restoreSaveButton.classList.remove('hidden');
+    els.saveCodeLabel.textContent='Paste a backup code';
+    els.saveCodeBox.readOnly=false;
+    els.saveCodeBox.value='';
+    els.saveCodeHint.textContent='Restoring replaces the progress in this browser with the save in the code.';
+    els.saveCodeBox.focus();
+  }
+  function restoreFromCode(){
+    let parsed;
+    try{ parsed=readSaveCode(els.saveCodeBox.value); }
+    catch(err){ els.saveCodeHint.textContent=err.message; return; }
+    if(!window.confirm('Replace the progress in this browser with this backup?'))return;
+    try{ localStorage.setItem(SAVE_KEY,JSON.stringify(parsed)); }
+    catch(err){ els.saveCodeHint.textContent='This browser won’t let Rockhound save right now, so the backup couldn’t be restored.'; return; }
+    // Reload so the save goes through the normal load and migration path.
+    location.reload();
   }
 
 

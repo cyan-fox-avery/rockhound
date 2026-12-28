@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="apple-mobile-web-app-title" content="Rockhound" />
-  <link rel="stylesheet" href="style.css?v=1.5.8e" />
+  <link rel="stylesheet" href="style.css?v=1.5.8f" />
 </head>
 <body>
   <div class="app-shell">
@@ -188,6 +188,21 @@
         <section id="prospectingShop" class="prospecting-shop hidden"></section>
         <div id="upgradeList" class="upgrade-list"></div>
         <button id="replayTutorialButton" class="secondary-button replay-intro-button" type="button">Replay intro</button>
+        <section class="save-backup" aria-labelledby="saveBackupTitle">
+          <span class="status-label">Save backup</span>
+          <h3 id="saveBackupTitle">Keep your rocks safe</h3>
+          <p>Your progress lives only in this browser. Copy a backup code now and then, and keep it somewhere like Notes. You can paste it back here, or on another device, to restore everything.</p>
+          <div class="save-backup-buttons">
+            <button id="copySaveButton" class="secondary-button" type="button">Copy save code</button>
+            <button id="showRestoreButton" class="secondary-button" type="button">Restore from code</button>
+          </div>
+          <div id="saveCodePanel" class="save-code-panel hidden">
+            <label for="saveCodeBox" id="saveCodeLabel">Backup code</label>
+            <textarea id="saveCodeBox" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <p id="saveCodeHint" class="status-note"></p>
+            <button id="restoreSaveButton" class="primary-button hidden" type="button">Restore this save</button>
+          </div>
+        </section>
         <div class="danger-zone">
           <span class="status-label">Danger zone</span>
           <p>This erases your whole museum, every upgrade, and all achievements. There is no undo.</p>
@@ -253,6 +268,6 @@
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=1.5.8e"></script>
+  <script src="script.js?v=1.5.8f"></script>
 </body>
 </html>
