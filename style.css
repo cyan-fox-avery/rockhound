@@ -2430,3 +2430,15 @@ body.museum-uv-active .panel[data-panel="museum"] .completion-plaque{
 /* The spotlight does the dimming, so the highlighted thing stays bright and sharp */
 .tutorial-overlay.has-spotlight{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .tutorial-overlay.has-spotlight .tutorial-highlight{box-shadow:0 0 0 4000px rgba(5,7,8,.74),0 0 24px rgba(212,179,105,.45)}
+
+/* Shop: save backup */
+.save-backup{margin-top:18px;padding:13px;border:1px solid var(--line);border-radius:15px;background:rgba(23,27,30,.94)}
+.save-backup h3{margin:3px 0 4px;font-size:.98rem}
+.save-backup p{margin:0;color:var(--muted);font-size:.74rem;line-height:1.42}
+.save-backup-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.save-code-panel{margin-top:11px}
+.save-code-panel.hidden,.save-code-panel .hidden{display:none}
+.save-code-panel label{display:block;margin-bottom:5px;color:var(--muted);font-size:.7rem;font-weight:800}
+.save-code-panel textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:#0d1011;font:16px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;resize:vertical}
+.save-code-panel .status-note{display:block;margin-top:6px}
+.save-code-panel .primary-button{width:100%;margin-top:8px}
